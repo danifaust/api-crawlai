@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "mycrawler"
+version = "0.1.0"
+description = "Guided-profile web crawler with API capture and reporting"
+authors = ["Codex <codex@example.local>"]
+readme = "README.md"
+packages = [{ include = "mycrawler" }]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+typer = "^0.12.3"
+playwright = "^1.44.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.0"
+ruff = "^0.5.0"
+mypy = "^1.10.0"
+
+[tool.poetry.scripts]
+crawler = "mycrawler.cli:app"
+
+[tool.ruff]
+line-length = 88
+
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
